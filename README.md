@@ -1,0 +1,8 @@
+# Một mùa thương
+Trang thiệp Giáng sinh bằng HTML, CSS và JavaScript thuần. Mở index.html để dùng, hoặc chạy `python3 -m http.server 8000` trong thư mục dự án.
+
+Triển khai toàn bộ thư mục trên GitHub Pages, Netlify hoặc Vercel dưới dạng website tĩnh, không cần build. Tạo link chia sẻ từ địa chỉ đã triển khai để người nhận truy cập được.
+
+Lời chúc dùng UTF-8 và Base64url trong fragment của URL, không có cơ sở dữ liệu. Đây là cách biểu diễn nội dung, không bảo mật nội dung. Ai có link đều có thể đọc. Ảnh HTTPS được tải từ dịch vụ người gửi lựa chọn. Nên dùng URL ảnh công khai, ổn định. Google Fonts là tùy chọn và có font hệ thống dự phòng.
+
+QR được tạo tại máy bằng qrcode-generator 1.4.4 (MIT, bản quyền trong vendor/qrcode.js). Link quá dài có thể vượt dung lượng QR, khi đó dùng nút sao chép link. Nhạc được tổng hợp bằng Web Audio sau thao tác của người dùng. Hiệu ứng tuyết tôn trọng thiết lập giảm chuyển động.
