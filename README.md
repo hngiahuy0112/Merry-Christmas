@@ -6,3 +6,5 @@ Triển khai toàn bộ thư mục trên GitHub Pages, Netlify hoặc Vercel dư
 Lời chúc dùng UTF-8 và Base64url trong fragment của URL, không có cơ sở dữ liệu. Đây là cách biểu diễn nội dung, không bảo mật nội dung. Ai có link đều có thể đọc. Ảnh HTTPS được tải từ dịch vụ người gửi lựa chọn. Nên dùng URL ảnh công khai, ổn định. Google Fonts là tùy chọn và có font hệ thống dự phòng.
 
 QR được tạo tại máy bằng qrcode-generator 1.4.4 (MIT, bản quyền trong vendor/qrcode.js). Link quá dài có thể vượt dung lượng QR, khi đó dùng nút sao chép link. Nhạc được tổng hợp bằng Web Audio sau thao tác của người dùng. Hiệu ứng tuyết tôn trọng thiết lập giảm chuyển động.
+
+Có thể chọn ảnh trực tiếp từ thiết bị. Trình duyệt nén ảnh thành JPEG nhỏ và đặt ảnh trong link thiệp, không tải ảnh lên máy chủ. Link chứa ảnh có thể dài và vượt dung lượng QR, khi đó hãy dùng nút sao chép link. Người nhận chạm mở phong bì để nhạc tự phát. Các giai điệu được tổng hợp bằng Web Audio theo Jingle Bells, Silent Night và We Wish You a Merry Christmas, phát ngẫu nhiên.
