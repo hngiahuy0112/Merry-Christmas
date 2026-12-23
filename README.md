@@ -7,6 +7,6 @@ Lời chúc dùng UTF-8 và Base64url trong fragment của URL, không có cơ s
 
 QR được tạo tại máy bằng qrcode-generator 1.4.4 (MIT, bản quyền trong vendor/qrcode.js). Link quá dài có thể vượt dung lượng QR, khi đó dùng nút sao chép link. Nhạc được tổng hợp bằng Web Audio sau thao tác của người dùng. Hiệu ứng tuyết tôn trọng thiết lập giảm chuyển động.
 
-Có thể chọn ảnh trực tiếp từ thiết bị. Trình duyệt nén ảnh thành JPEG nhỏ và đặt ảnh trong link thiệp, không tải ảnh lên máy chủ. Link chứa ảnh có thể dài và vượt dung lượng QR, khi đó hãy dùng nút sao chép link. Người nhận chạm mở phong bì để phát file `assets/christmas-music.mp3` do người dùng cung cấp. Nút nhạc cho phép tạm dừng và phát tiếp.
+Có thể chọn ảnh trực tiếp từ thiết bị. Trình duyệt nén ảnh thành JPEG nhỏ và đặt ảnh trong link thiệp, không tải ảnh lên máy chủ. Link chứa ảnh có thể dài và vượt dung lượng QR, khi đó hãy dùng nút sao chép link. Trang thử tự phát file `assets/christmas-music.mp3` do người dùng cung cấp ngay khi tải. Nếu trình duyệt chặn tự phát có tiếng, nhạc bắt đầu ở tương tác đầu tiên. Nút nhạc cho phép tạm dừng và phát tiếp.
 
 Người gửi có thể phối 6 kiểu nền (rừng thông, đỏ nhung, đêm tuyết, trời sao, quả đỏ, kem ấm) với 3 bố cục (vòm cổ điển, bưu thiếp, khung lễ hội). Lựa chọn được lưu trong link và hiển thị giống bản xem trước khi người nhận mở thiệp. Link cũ vẫn dùng bố cục vòm cổ điển.
