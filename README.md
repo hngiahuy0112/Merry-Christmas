@@ -15,4 +15,4 @@ Người gửi có thể phối 6 kiểu nền (rừng thông, đỏ nhung, đê
 
 Trang có thể tải ảnh lên Cloudinary để link thiệp chỉ chứa URL ảnh. Tạo tài khoản Cloudinary, lấy **Cloud name**, tạo **unsigned upload preset** cho image và cấu hình asset folder `photo`. Nên giới hạn định dạng và kích thước ảnh trong preset. Điền `cloudName` và `uploadPreset` vào `config.js`, sau đó đẩy thay đổi lên GitHub Pages. Không đưa API secret vào trang.
 
-Khi chưa cấu hình, trang giữ cách cũ và nhúng ảnh trong link. Preset unsigned có thể bị người khác sử dụng vì thông tin cấu hình xuất hiện trong mã trang công khai. Theo dõi lượt sử dụng Cloudinary và tắt preset nếu thấy tải lên bất thường.
+Trang hiện đã cấu hình Cloudinary. Khi tạo thiệp có ảnh, ảnh được tải lên dịch vụ và link thiệp chỉ giữ URL ảnh. Các link thiệp cũ có ảnh nhúng vẫn mở được. Preset unsigned có thể bị người khác sử dụng vì thông tin cấu hình xuất hiện trong mã trang công khai. Theo dõi lượt sử dụng Cloudinary và tắt preset nếu thấy tải lên bất thường.
