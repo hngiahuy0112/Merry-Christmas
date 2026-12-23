@@ -10,3 +10,9 @@ QR được tạo tại máy bằng qrcode-generator 1.4.4 (MIT, bản quyền t
 Có thể chọn ảnh trực tiếp từ thiết bị. Trình duyệt nén ảnh thành JPEG nhỏ và đặt ảnh trong link thiệp, không tải ảnh lên máy chủ. Link chứa ảnh có thể dài và vượt dung lượng QR, khi đó hãy dùng nút sao chép link. Trang thử tự phát file `assets/christmas-music.mp3` do người dùng cung cấp ngay khi tải. Nếu trình duyệt chặn tự phát có tiếng, nhạc bắt đầu ở tương tác đầu tiên. Nút nhạc cho phép tạm dừng và phát tiếp.
 
 Người gửi có thể phối 6 kiểu nền (rừng thông, đỏ nhung, đêm tuyết, trời sao, quả đỏ, kem ấm) với 3 bố cục (vòm cổ điển, bưu thiếp, khung lễ hội). Lựa chọn được lưu trong link và hiển thị giống bản xem trước khi người nhận mở thiệp. Link cũ vẫn dùng bố cục vòm cổ điển.
+
+## Lưu ảnh vào Cloudinary
+
+Trang có thể tải ảnh lên Cloudinary để link thiệp chỉ chứa URL ảnh. Tạo tài khoản Cloudinary, lấy **Cloud name**, tạo **unsigned upload preset** cho image và cấu hình asset folder `photo`. Nên giới hạn định dạng và kích thước ảnh trong preset. Điền `cloudName` và `uploadPreset` vào `config.js`, sau đó đẩy thay đổi lên GitHub Pages. Không đưa API secret vào trang.
+
+Khi chưa cấu hình, trang giữ cách cũ và nhúng ảnh trong link. Preset unsigned có thể bị người khác sử dụng vì thông tin cấu hình xuất hiện trong mã trang công khai. Theo dõi lượt sử dụng Cloudinary và tắt preset nếu thấy tải lên bất thường.
