@@ -11,6 +11,9 @@ jobs:
             -F 'file=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR2cAAAAASUVORK5CYII=' \
             -F 'upload_preset=giahuy_0112' \
             https://api.cloudinary.com/v1_1/yhe52wwh/image/upload)
-          python3 -c 'import json; d=json.load(open("upload-response.json")); print("Cloudinary response:", d.get("error",{}).get("message","upload response received"))'
-          test "$status" = 200
+          if [ "$status" != 200 ]; then
+            message=$(python3 -c 'import json; d=json.load(open("upload-response.json")); print(d.get("error",{}).get("message","Upload failed"))')
+            echo "::error::Cloudinary HTTP $status: $message"
+            exit 1
+          fi
           python3 -c 'import json; d=json.load(open("upload-response.json")); assert d["secure_url"].startswith("https://res.cloudinary.com/yhe52wwh/"); print("Cloudinary upload succeeded")'
