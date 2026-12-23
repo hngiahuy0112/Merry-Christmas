@@ -14,7 +14,16 @@ const melodies=[
 {notes:[67,67,67,67,67,69,72,72,71,69,69,67,65,64,62,64,67,-1,67,67,67,67,67,69,72,72,71,69,69,67,65,64,62,-1],beat:.48}]; // The First Noel
 let playlist=[],step=0,musicTimeout;
 function stopMusic(){clearTimeout(musicTimeout);timer=null;if(audio)audio.suspend();$('music').textContent='♫ Bật nhạc';$('music').setAttribute('aria-pressed','false')}
-function playNote(note,duration){if(note<0)return;const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=440*2**((note-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.06);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.25,duration*1.25));o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+duration*1.35)}
+function playNote(note,duration){
+ if(note<0)return;
+ const t=audio.currentTime,f=440*2**((note-69)/12),out=audio.createGain(),body=audio.createOscillator(),harmonic=audio.createOscillator(),hGain=audio.createGain();
+ // Hai họa âm ngắn tạo tiếng piano mềm mà không cần tải file âm thanh.
+ body.type='sine';body.frequency.value=f;
+ harmonic.type='triangle';harmonic.frequency.value=f*2;hGain.gain.value=.16;
+ out.gain.setValueAtTime(.0001,t);out.gain.linearRampToValueAtTime(.055,t+.012);out.gain.exponentialRampToValueAtTime(.001,t+Math.max(.3,duration*1.55));
+ body.connect(out);harmonic.connect(hGain);hGain.connect(out);out.connect(audio.destination);
+ body.start(t);harmonic.start(t);body.stop(t+duration*1.7);harmonic.stop(t+duration*1.45);
+}
 function nextNote(){if(!timer)return;if(step>=playlist[0].notes.length){const previous=playlist.shift();playlist.push(...melodies.filter(m=>m!==previous).sort(()=>Math.random()-.5).slice(0,1));step=0}const tune=playlist[0];playNote(tune.notes[step++],tune.beat);musicTimeout=setTimeout(nextNote,tune.beat*1000)}
 async function startMusic(){try{audio ||= new (window.AudioContext||window.webkitAudioContext)();await audio.resume();if(timer)return;playlist=[...melodies].sort(()=>Math.random()-.5);step=0;timer=true;nextNote();$('music').textContent='♫ Tắt nhạc';$('music').setAttribute('aria-pressed','true')}catch{$('status').textContent='Chạm nút nhạc để bật âm thanh.'}}
 $('music').onclick=()=>timer?stopMusic():startMusic();$('open').onclick=()=>{$('envelope').hidden=true;$('opened').append($('card'));$('opened').hidden=false;$('actions').hidden=false;if(!timer)startMusic();burst()};
