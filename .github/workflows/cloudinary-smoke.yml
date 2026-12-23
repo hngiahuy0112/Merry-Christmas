@@ -7,8 +7,10 @@ jobs:
     steps:
       - name: Upload a one-pixel test image
         run: |
-          response=$(curl --fail-with-body -sS --max-time 40 \
+          status=$(curl -sS --max-time 40 -o upload-response.json -w '%{http_code}' \
             -F 'file=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR2cAAAAASUVORK5CYII=' \
             -F 'upload_preset=giahuy_0112' \
             https://api.cloudinary.com/v1_1/yhe52wwh/image/upload)
-          printf '%s' "$response" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["secure_url"].startswith("https://res.cloudinary.com/yhe52wwh/"); print("Cloudinary upload succeeded")'
+          python3 -c 'import json; d=json.load(open("upload-response.json")); print("Cloudinary response:", d.get("error",{}).get("message","upload response received"))'
+          test "$status" = 200
+          python3 -c 'import json; d=json.load(open("upload-response.json")); assert d["secure_url"].startswith("https://res.cloudinary.com/yhe52wwh/"); print("Cloudinary upload succeeded")'
