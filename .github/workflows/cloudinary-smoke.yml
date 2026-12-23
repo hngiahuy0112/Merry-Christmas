@@ -7,9 +7,8 @@ jobs:
     steps:
       - name: Upload a one-pixel test image
         run: |
-          printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR2cAAAAASUVORK5CYII=' | base64 --decode > test.png
           status=$(curl -sS --max-time 40 -o upload-response.json -w '%{http_code}' \
-            -F 'file=@test.png' \
+            --form-string 'file=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR2cAAAAASUVORK5CYII=' \
             -F 'upload_preset=giahuy_0112' \
             https://api.cloudinary.com/v1_1/yhe52wwh/image/upload)
           if [ "$status" != 200 ]; then
